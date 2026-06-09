@@ -22,7 +22,7 @@ test('Login verification', async ({ page }) => {
     else {
         await page.getByText('View Swipes').click();
 
-        const loginTime = await page.locator('.text-secondary').first().textContent();
+        const loginTime = await page.locator('//td[@class="text-secondary text-5 text-regular"]').first().textContent();
 
         console.log(`Already logged in. Login time: ${loginTime}`);
     }
