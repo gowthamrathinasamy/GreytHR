@@ -1,5 +1,12 @@
 name: Playwright Tests
+env:
+    GREYTHR_URL: ${{ secrets.GREYTHR_URL }}
+    GREYTHR_USERNAME: ${{ secrets.GREYTHR_USERNAME }}
+    GREYTHR_PASSWORD: ${{ secrets.GREYTHR_PASSWORD }}
+    GREYTHR_HOME_URL: ${{ secrets.GREYTHR_HOME_URL }}
 on:
+  schedule:
+    - cron: '0 5 * * *'
   push:
     branches: [ main, master ]
   pull_request:
