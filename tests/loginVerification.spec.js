@@ -1,4 +1,5 @@
 const { test } = require('@playwright/test');
+const fs = require('fs');
 require('dotenv').config();
 
 test('Login verification', async ({ page }) => {
@@ -17,13 +18,17 @@ test('Login verification', async ({ page }) => {
     const signInButton = page.getByRole('button', { name: 'Sign In' });
 
     if (await signInButton.isVisible()) {
-        console.log('Still you are not logged in. Please log in as soon as possible.');
-    }
-    else {
+        const msg = 'Still you are not logged in. Please log in as soon as possible.';
+        console.log(msg);
+        fs.writeFileSync('status.txt', msg);
+    } else {
         await page.getByText('View Swipes').click();
 
         const loginTime = await page.locator('//td[@class="text-secondary text-5 text-regular"]').first().textContent();
 
-        console.log(`Already logged in. Login time: ${loginTime}`);
+        const msg = `Already logged in. Login time: ${loginTime}`;
+        console.log(msg);
+        fs.writeFileSync('status.txt', msg);
     }
-});
+}
+);
