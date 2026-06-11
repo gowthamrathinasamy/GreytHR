@@ -24,17 +24,24 @@ pipeline {
         }
     }
 
-    post {
+   post {
     always {
         script {
             def message = readFile('status.txt').trim()
 
-            sh """
-            curl -s -X POST \
-            https://api.telegram.org/bot${BOT_TOKEN}/sendMessage \
-            -d chat_id=${CHAT_ID} \
-            --data-urlencode text="${message}"
-            """
+            writeFile file: 'telegram_message.txt', text: message
+
+            withCredentials([
+                string(credentialsId: 'BOT_TOKEN', variable: 'BOT_TOKEN'),
+                string(credentialsId: 'CHAT_ID', variable: 'CHAT_ID')
+            ]) {
+                sh '''
+                curl -s -X POST \
+                "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
+                -d chat_id="$CHAT_ID" \
+                --data-urlencode text@telegram_message.txt
+                '''
+            }
         }
     }
 }
