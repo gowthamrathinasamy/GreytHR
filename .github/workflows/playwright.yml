@@ -6,7 +6,7 @@ env:
     GREYTHR_HOME_URL: ${{ secrets.GREYTHR_HOME_URL }}
 on:
   schedule:
-    - cron: '0 5 * * *'
+  - cron: '45 4 * * *'
   push:
     branches: [ main, master ]
   pull_request:
