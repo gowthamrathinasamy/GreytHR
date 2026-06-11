@@ -6,8 +6,6 @@ pipeline {
         GREYTHR_USERNAME = credentials('GREYTHR_USERNAME')
         GREYTHR_PASSWORD = credentials('GREYTHR_PASSWORD')
         GREYTHR_HOME_URL = credentials('GREYTHR_HOME_URL')
-        BOT_TOKEN = credentials('BOT_TOKEN')
-        CHAT_ID = credentials('CHAT_ID')
     }
 
     stages {
